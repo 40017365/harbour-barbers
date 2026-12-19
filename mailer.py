@@ -50,4 +50,4 @@ def send_email(to, subject, body):
     msg["Date"] = formatdate(localtime=True)
     msg["Message-ID"] = make_msgid(domain=addr.split("@")[-1])
     msg.set_content(body)
-    threading.Thread(target=_send, args=(msg,), daemon=True).start()
+    threading.Thread(target=_send, args=(msg,), daemon=True).start()    
