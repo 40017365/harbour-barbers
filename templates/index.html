@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block body %}
+<div class="wrap">
+<div class="hero"><h1>Sharp cuts.<br>Straight razors.<br>Good conversation.</h1>
+<p>A traditional barber shop on the quay. Walk-ins welcome, or book ahead to guarantee your chair.</p>
+<a class="btn" href="#book">Book a cut</a></div>
+<section id="services"><h2>Services</h2>
+{% for s in services %}<div class="row"><div><b>{{ s.name }}</b><small>{{ s.description }} · {{ s.minutes }} min</small></div><b>£{{ "%.2f"|format(s.price) }}</b></div>{% endfor %}</section>
+<section id="hours"><h2>Opening hours</h2>
+{% for h in hours %}<div class="row"><span>{{ h.day }}</span><b>{{ h.times }}</b></div>{% endfor %}</section>
+<section id="book"><h2>Book an appointment</h2>
+<form method="post" action="{{ url_for('book') }}" class="card"><input type="hidden" name="csrf" value="{{ csrf }}">
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<div class="grid">
+<div><label>Your name<input name="name" required minlength="2" maxlength="60" autocomplete="name" value="{{ form.get('name','') }}"></label></div>
+<div><label>Phone<input name="phone" type="tel" required maxlength="20" pattern="[0-9+ ]{10,16}" title="UK number, e.g. 07123 456789" autocomplete="tel" value="{{ form.get('phone','') }}"></label></div>
+<div style="grid-column:1/-1"><label>Email<input name="email" type="email" required maxlength="120" autocomplete="email" value="{{ form.get('email','') }}"></label></div>
+<div><label>Service<select name="service">{% for s in services %}<option value="{{ s.id }}" {{ 'selected' if form.get('service')|string == s.id|string }}>{{ s.name }} – £{{ "%.2f"|format(s.price) }}</option>{% endfor %}</select></label></div>
+<div><label>Date and time<input name="when" type="datetime-local" required min="{{ min_dt }}" max="{{ max_dt }}" value="{{ form.get('when','') }}"></label></div>
+</div><button class="btn" style="margin-top:16px">Request booking</button></form></section>
+</div>{% endblock %}

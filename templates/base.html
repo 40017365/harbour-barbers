@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ shop }} Barbers{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"><script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header><div class="wrap nav"><a href="{{ url_for('index') }}">{{ shop }}</a>
+<nav><a href="{{ url_for('index') }}#services">Services</a><a href="{{ url_for('index') }}#hours">Hours</a><a href="{{ url_for('index') }}#book">Book</a></nav></div></header>
+<div class="wrap">{% for c, m in get_flashed_messages(with_categories=true) %}<p class="flash {{ c }}">{{ m }}</p>{% endfor %}</div>
+{% block body %}{% endblock %}
+<footer><div class="wrap">© {{ shop }} Barbers · <a href="{{ url_for('admin') }}">Staff login</a></div></footer>
+<script>
+(function () {
+  var els = document.querySelectorAll('.row, .card, section > h2, section > h3');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (e, i) {
+    e.classList.add('reveal');
+    e.style.transitionDelay = Math.min((i % 6) * 60, 300) + 'ms';
+    io.observe(e);
+  });
+})();
+</script>
+</body></html>

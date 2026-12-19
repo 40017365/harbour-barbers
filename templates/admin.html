@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block title %}Admin{% endblock %}{% block body %}
+<div class="wrap" style="padding-bottom:40px">
+<div class="bar"><h2>Admin panel</h2><form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn ghost sm">Log out</button></form></div>
+<section id="bookings"><h3>Bookings</h3><div class="scroll card">
+{% if bookings %}<table><tr><th>When</th><th>Name</th><th>Phone</th><th>Email</th><th>Service</th><th>Status</th><th></th></tr>
+{% for b in bookings %}<tr><td>{{ b.when_at.replace('T',' ') }}</td><td>{{ b.name }}</td><td>{{ b.phone }}</td><td>{{ b.email or '–' }}</td><td>{{ b.sname }}</td><td>{{ b.status }}</td>
+<td><form method="post" action="{{ url_for('booking', bid=b.id) }}" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}">
+<button class="btn sm" name="action" value="confirmed">Confirm</button>
+<button class="btn ghost sm" name="action" value="cancelled">Cancel</button>
+<button class="btn ghost sm" name="action" value="delete">Delete</button></form></td></tr>{% endfor %}</table>
+{% else %}<p class="muted">No bookings yet.</p>{% endif %}</div></section>
+<section id="services"><h3>Services</h3>
+{% for s in services %}<form method="post" action="{{ url_for('service', sid=s.id) }}" class="edit"><input type="hidden" name="csrf" value="{{ csrf }}">
+<input name="name" value="{{ s.name }}" aria-label="Name"><input name="description" value="{{ s.description }}" aria-label="Description">
+<input name="price" type="number" step="0.5" value="{{ s.price }}" aria-label="Price"><input name="minutes" type="number" value="{{ s.minutes }}" aria-label="Minutes">
+<span><button class="btn sm" name="action" value="save">Save</button> <button class="btn ghost sm" name="action" value="delete">Delete</button></span></form>{% endfor %}
+<h3>Add a service</h3>
+<form method="post" action="{{ url_for('service', sid='new') }}" class="edit"><input type="hidden" name="csrf" value="{{ csrf }}">
+<input name="name" placeholder="Name" required><input name="description" placeholder="Description"><input name="price" type="number" step="0.5" placeholder="Price" required><input name="minutes" type="number" placeholder="Minutes" required>
+<button class="btn sm">Add</button></form></section>
+<section id="hours"><h3>Opening hours</h3>
+<form method="post" action="{{ url_for('hours') }}" class="card"><input type="hidden" name="csrf" value="{{ csrf }}">
+{% for h in hours %}<label>{{ h.day }}<input name="h{{ h.id }}" value="{{ h.times }}"></label>{% endfor %}
+<button class="btn" style="margin-top:16px">Save hours</button></form></section>
+</div>{% endblock %}
