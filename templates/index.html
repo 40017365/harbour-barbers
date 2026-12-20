@@ -7,6 +7,10 @@
 {% for s in services %}<div class="row"><div><b>{{ s.name }}</b><small>{{ s.description }} · {{ s.minutes }} min</small></div><b>£{{ "%.2f"|format(s.price) }}</b></div>{% endfor %}</section>
 <section id="hours"><h2>Opening hours</h2>
 {% for h in hours %}<div class="row"><span>{{ h.day }}</span><b>{{ h.times }}</b></div>{% endfor %}</section>
+<section id="visit"><h2>Find us</h2>
+<div class="row"><span>Address</span><b>{{ info.address }}</b></div>
+<div class="row"><span>Phone</span><b><a href="tel:{{ info.phone.replace(' ', '') }}">{{ info.phone }}</a></b></div>
+<p><a class="btn ghost sm" href="https://www.google.com/maps/search/?api=1&query={{ (info.name ~ ' ' ~ info.address)|urlencode }}" rel="noopener" target="_blank">Get directions</a></p></section>
 <section id="book"><h2>Book an appointment</h2>
 <form method="post" action="{{ url_for('book') }}" class="card"><input type="hidden" name="csrf" value="{{ csrf }}">
 <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
@@ -15,6 +19,6 @@
 <div><label>Phone<input name="phone" type="tel" required maxlength="20" pattern="[0-9+ ]{10,16}" title="UK number, e.g. 07123 456789" autocomplete="tel" value="{{ form.get('phone','') }}"></label></div>
 <div style="grid-column:1/-1"><label>Email<input name="email" type="email" required maxlength="120" autocomplete="email" value="{{ form.get('email','') }}"></label></div>
 <div><label>Service<select name="service">{% for s in services %}<option value="{{ s.id }}" {{ 'selected' if form.get('service')|string == s.id|string }}>{{ s.name }} – £{{ "%.2f"|format(s.price) }}</option>{% endfor %}</select></label></div>
-<div><label>Date and time<input name="when" type="datetime-local" required min="{{ min_dt }}" max="{{ max_dt }}" value="{{ form.get('when','') }}"></label></div>
+<div><label>Date and time<input name="when" type="datetime-local" step="{{ slot_seconds }}" required min="{{ min_dt }}" max="{{ max_dt }}" value="{{ form.get('when','') }}"></label></div>
 </div><button class="btn" style="margin-top:16px">Request booking</button></form></section>
 </div>{% endblock %}

@@ -1,6 +1,7 @@
-{% extends "base.html" %}{% block title %}Admin{% endblock %}{% block body %}
+{% extends "base.html" %}{% block title %}Admin{% endblock %}{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}{% block body %}
 <div class="wrap" style="padding-bottom:40px">
 <div class="bar"><h2>Admin panel</h2><form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn ghost sm">Log out</button></form></div>
+{% if is_demo %}<p class="flash">You are logged in to the read-only demo. Have a look around: saving changes is switched off.</p>{% endif %}
 <section id="bookings"><h3>Bookings</h3><div class="scroll card">
 {% if bookings %}<table><tr><th>When</th><th>Name</th><th>Phone</th><th>Email</th><th>Service</th><th>Status</th><th></th></tr>
 {% for b in bookings %}<tr><td>{{ b.when_at.replace('T',' ') }}</td><td>{{ b.name }}</td><td>{{ b.phone }}</td><td>{{ b.email or '–' }}</td><td>{{ b.sname }}</td><td>{{ b.status }}</td>

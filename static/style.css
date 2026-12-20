@@ -97,3 +97,7 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-
 :root[data-theme="dark"] .theme .moon{display:none}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme .sun{display:block}:root:not([data-theme="light"]) .theme .moon{display:none}}
 @media(max-width:640px){.nav{flex-wrap:wrap;gap:12px}.theme{margin-left:14px;width:36px;height:36px}}
+
+/* ---------- contact + footer ---------- */
+footer p{margin:0 0 6px}.credit{opacity:.8}
+#visit .row a{text-decoration:none;border-bottom:1px solid var(--line)}
